@@ -49,7 +49,37 @@
 </div>
 
 <div class="project">
-  <h3>Example 2: Historical aerial imagery of Baltimore: georectification and land-use/land cover classification</h3>
+  <h3>Example 2: Live precipitation dashboard</h3>
+  <p><strong>Role:</strong> Designer and developer, with sole responsibility for the data pipeline, website, and documentation<br>
+  <strong>Tools:</strong> Campbell Scientific LoggerNet, Python, GitHub Pages, JavaScript</p>
+  <p><strong>Problem:</strong> Researchers at the institute needed to see how much rain had fallen at two field sites over any period they chose. The data came from tipping-bucket rain gauges (two gauges at each of the two sites, DR5 and UMBC), and each bucket tip was logged as a 0.01-inch event. The raw logger files used year, day-of-year, and time columns, so answering a simple question like "how much rain fell between these dates?" meant manual processing.</p>
+  <p><strong>What I built:</strong></p>
+  <ul>
+    <li><strong>Automated processing.</strong> A Python script converts the raw LoggerNet output into clean, standard-format files every hour, for both sites.</li>
+    <li><strong>Automatic publishing.</strong> After each conversion, a second script pushes the updated files to a GitHub repository, so the website always reflects the latest data without anyone touching it.</li>
+    <li><strong>Interactive site.</strong> The website reads those files and graphs cumulative precipitation for any date range the user selects, with controls to switch between sites and gauges.</li>
+    <li><strong>Handoff documentation.</strong> I wrote two guides: a technical system guide, and a plain-language operations guide covering the workflow, a diagram of how the pieces connect, and routine maintenance.</li>
+  </ul>
+  <p><strong>Design decisions:</strong></p>
+  <ul>
+    <li>I hosted the site as static files on GitHub Pages, which keeps it fast and free and gives it almost nothing to maintain.</li>
+    <li>I started with the converted files rather than the raw logger output to get a working version in front of users quickly.</li>
+    <li>I built it under an institute-owned organization instead of a personal account, so it can keep running after any one person moves on.</li>
+  </ul>
+  <p><strong>Result:</strong> The research team can check rainfall totals from anywhere, whether they are out in the field or in the lab.</p>
+  <a href="precip-dead-run-summer-2023.jpg"><img src="precip-dead-run-summer-2023.jpg" alt="Step graph of cumulative rainfall at Dead Run near Catonsville from June to August 2023, showing two rain gauges with closely matching totals of about 12 inches"></a>
+  <p><em>Example graph showing summer precipitation (June to August) for Baltimore in 2023, from the Dead Run rain gauges: about 12 inches over 92 days, with the two gauges tracking closely. Click to enlarge.</em></p>
+  <div style="margin:12px 0;">
+    <iframe src="https://cuere-data.github.io/precip/"
+            title="Live cumulative precipitation graph for the DR5 and UMBC rain gauges"
+            style="width:100%; height:600px; border:1px solid #ccc;"
+            loading="lazy"></iframe>
+  </div>
+  <p><em>Live site: choose a date range that includes a storm to see cumulative rainfall. <a href="https://cuere-data.github.io/precip/">Open the full site in a new tab</a>.</em></p>
+</div>
+
+<div class="project">
+  <h3>Example 3: Historical aerial imagery of Baltimore: georectification and land-use/land cover classification</h3>
   <p><strong>Problem:</strong> Automated classifications of historical aerial images using a GIS are notoriously difficult due to photographic distortions, wear, angle inconsistencies and spectral similarities of different classes in grayscale photographs. Aerial photographs of Baltimore from 1927 and 1953 needed to be georectified and classified before they could be used in urban landscape studies.</p>
   <p><strong>What I did:</strong> I developed a workflow then supervised and trained students, including NSF Research Experience for Undergraduates and U.S. Forest Service project participants, to georectify, digitize, and classify the imagery into land-use/land cover datasets.</p>
   <p><strong>Result:</strong> The georectified mosaics and the land-use/land cover classifications for both years are published and publicly available through the Environmental Data Initiative. See links below.</p>
