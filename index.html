@@ -52,7 +52,7 @@
   <h3>Example 2: Live precipitation dashboard</h3>
   <p><strong>Role:</strong> Designer and developer, responsible for data pipeline, website, and documentation<br>
   <strong>Tools:</strong> Campbell Scientific LoggerNet, Python, GitHub Pages, JavaScript</p>
-  <p><strong>Problem:</strong> Researchers at the institute needed to see how much rain had fallen at two field sites over any period they chose. The data came from tipping-bucket rain gages (two gages at each of the two sites, DR5 and UMBC), and each bucket tip was logged as a 0.01-inch event. The raw logger files used year, day-of-year, and time columns, so answering a simple question like "how much rain fell between these dates?" meant manual processing.</p>
+  <p><strong>Problem:</strong> Researchers at the institute wanted a way to view graphs of cumulative precipitation at their field sites from anywhere. Raw data from tipping-bucket rain gages (two gages at each site) are streamed in to CUERE in tabular form using LoggerNet. The workflow needed to convert these raw files into a readable and usable format, then upload the converted data to a website that could then graph the data for each gage according to the user's selected site and selected date range.</p>
   <p><strong>What I built:</strong></p>
   <ul>
     <li><strong>Automated processing.</strong> A Python script converts the raw LoggerNet output into clean, standard-format files every hour, for both sites.</li>
