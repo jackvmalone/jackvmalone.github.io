@@ -13,10 +13,8 @@
   .project { margin-top: 28px; }
   .project + .project { border-top: 3px solid #000; padding-top: 28px; margin-top: 40px; }
   a { color: #1a5fa8; }
-  .maprow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 12px 0; align-items: start; }
-  .maprow figure { margin: 0; }
-  .maprow figcaption { font-size: 0.85em; line-height: 1.4; margin-top: 4px; }
-  @media (max-width: 600px) { .maprow { grid-template-columns: 1fr; } }
+  .maps figure { margin: 16px 0; max-width: 520px; }
+  .maps figcaption { margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -34,7 +32,7 @@
   <p><strong>What I did:</strong> I developed a Python/ArcPy workflow, and with student assistance, built an iterative algorithm that connects to a SQLite database of temperature values, maps temperatures for all 200 sites at a single time-step, and repeats the process at five-minute increments for any date range. The maps are then assembled into an animation using video editing software.</p>
   <p><strong>Result:</strong> The workflow automates the creation of hundreds of maps that even a short animation would require. It was published in <em>Hydrological Processes</em> (2025), and the data and code are on HydroShare. See links below.</p>
   <video controls playsinline preload="metadata" style="max-width:100%; height:auto; margin:12px 0;">
-  <source src="storm-animation.mp4" type="video/mp4">
+  <source src="storm-animation.mp4#t=0.001" type="video/mp4">
   Your browser does not support embedded video.
   <a href="storm-animation.mp4">Download the animation (MP4)</a>.
 </video>
@@ -84,7 +82,7 @@
   <p><strong>Problem:</strong> Land-use and land cover (LULC) change models are difficult for urban landscapes because they are heterogeneous and change rapidly. Any approach must consider the unique characteristics of the specific urban landscape of interest and model shorter time intervals than non-urban change analyses.</p>
   <p><strong>What I did:</strong> I reviewed available LULC change models and selected Dyna-CLUE, an established LULC model with a history of urban applications that requires extensive parameterization specific to each area of interest. I analyzed a 796-km<sup>2</sup> subbasin of the Tampa Bay Watershed that includes the City of Tampa. I first used statistical regression and decision tree techniques to define a nine-class land-use and land cover classification that incorporates ecosystem services in its partitioning. For the change analysis itself, I prepared 16 socioecological datasets, fit binomial logistic regressions of the drivers of change, mapped land unavailable for development, set up model inputs, ran the model, evaluated the results with ROC curves, and wrote and published the findings.</p>
   <p><strong>Result:</strong> Previously observed 1995 to 2011 trends showed agriculture, rangeland, and upland forests down 49%, 56%, and 27%, with residential up 22% and built areas up 8%. The model projected 2012 to 2016 residential growth mostly as small additions around existing neighborhoods, with the largest new blocks in the rural northeast. Residential growth coincided with agricultural decline, mostly in the northeast.</p>
-  <div class="maprow">
+  <div class="maps">
     <figure>
       <a href="studyarea.jpg"><img src="studyarea.jpg" alt="Map of the study area: a 796-square-kilometer subbasin of the Tampa Bay Watershed in west-central Florida, outlined in black, with the Tampa city limits dashed and the watershed's two natural subbasins shaded"></a>
       <figcaption><em>Study area: a 796-km<sup>2</sup> subbasin of the Tampa Bay Watershed in west-central Florida, defined as the land that drains to the City of Tampa. Because the city is not a natural hydrologic unit, the study subbasin overlaps two of the watershed's natural subbasins. Click to enlarge.</em></figcaption>
