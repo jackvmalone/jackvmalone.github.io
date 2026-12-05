@@ -15,6 +15,10 @@
   a { color: #1a5fa8; }
   .maps figure { margin: 16px auto; max-width: 520px; }
   .maps figcaption { margin-top: 4px; }
+  .sidebyside { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; justify-content: center; position: relative; left: 50%; transform: translateX(-50%); width: min(1120px, calc(100vw - 32px)); margin: 16px 0; }
+  .sidebyside figure { margin: 0; flex: 1 1 300px; max-width: 550px; }
+  .sidebyside img { width: 100%; margin: 0; }
+  .sidebyside figcaption { margin-top: 4px; }
   .wide { margin: 16px 0; }
   .wide figcaption { margin-top: 4px; }
   .pair { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 16px 0 8px; }
@@ -167,7 +171,7 @@
 
 <div class="project">
   <h3>Impervious surface at two scales: the Baltimore region and the Dead Run watershed</h3>
-  <div class="maps">
+  <div class="sidebyside">
     <figure>
       <a href="images/regionalimp.jpg"><img loading="lazy" src="images/regionalimp.jpg" alt="Map of the Patapsco, Gwynns Falls, and Gunpowder watersheds around Baltimore showing percent impervious surface, streams, and open water, with an inset locating the area in the Chesapeake Bay watershed"></a>
       <figcaption><em>Percent impervious surface in the Patapsco, Gwynns Falls, and Gunpowder watersheds around Baltimore. The inset shows where the area sits within the Chesapeake Bay watershed. Click to enlarge.</em></figcaption>
