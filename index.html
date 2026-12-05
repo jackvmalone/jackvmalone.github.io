@@ -15,6 +15,16 @@
   a { color: #1a5fa8; }
   .maps figure { margin: 16px auto; max-width: 520px; }
   .maps figcaption { margin-top: 4px; }
+  .wide { margin: 16px 0; }
+  .wide figcaption { margin-top: 4px; }
+  .pair { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 16px 0 8px; }
+  .pair figure { margin: 0; flex: 1 1 280px; max-width: 370px; }
+  .pair img { width: 100%; margin: 0; }
+  .thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 16px 0 8px; }
+  .thumbs figure { margin: 0; text-align: center; font-size: 0.85em; }
+  .thumbs img { width: 100%; height: 140px; object-fit: contain; margin: 0; border: 1px solid #ddd; background: #fff; }
+  .thumbs figcaption { margin-top: 2px; }
+  @media (max-width: 560px) { .thumbs { grid-template-columns: repeat(3, 1fr); } }
 </style>
 </head>
 <body>
@@ -38,8 +48,8 @@
 </video>
 <p><em>Example animation of a summer storm in the Dead Run watershed in Baltimore, MD: a sudden rise in stream temperature caused by stormwater runoff. The animation begins with relative temperature stability, then shows a flash temperature increase from the storm and subsequent return to stability. This animation represents 19 hours using 228 maps, with each map representing one 5-minute increment. Click to play.</em></p>
   <figure style="margin:12px 0;">
-  <a href="workflow.jpg">
-    <img src="workflow.jpg" alt="Diagram of the automated stream temperature mapping workflow" style="max-width:100%; height:auto;">
+  <a href="images/workflow.jpg">
+    <img src="images/workflow.jpg" alt="Diagram of the automated stream temperature mapping workflow" style="max-width:100%; height:auto;">
   </a>
   <figcaption style="font-size:1.0em; color:#000; margin-top:4px;">
     <p><em>Workflow diagram for the iterative time-step algorithm that runs in ArcPy. Each time-step requires the creation of a map with a temperature value for each of the 200 stream sensors. Time-steps are 5-minute increments.</em></p>
@@ -65,7 +75,7 @@
     <li><strong>Low-maintenance hosting.</strong> I hosted the site as static files on GitHub Pages, which keeps it fast and free and requires almost no maintenance.</li>
   </ul>
   <p><strong>Result:</strong> The research team can check rainfall totals from anywhere, whether they are out in the field or in the lab.</p>
-  <a href="precip-dead-run-summer-2023.jpg"><img src="precip-dead-run-summer-2023.jpg" alt="Step graph of cumulative rainfall at Dead Run near Catonsville from June to August 2023, showing two rain gages with closely matching totals of about 12 inches"></a>
+  <a href="images/precip-dead-run-summer-2023.jpg"><img src="images/precip-dead-run-summer-2023.jpg" alt="Step graph of cumulative rainfall at Dead Run near Catonsville from June to August 2023, showing two rain gages with closely matching totals of about 12 inches"></a>
   <p><em>Example graph showing summer precipitation (June to August) for Baltimore in 2023, from the Dead Run rain gages: about 12 inches over 92 days, with the two gages tracking closely. Click to enlarge.</em></p>
   <div style="margin:12px 0;">
     <iframe src="https://cuere-data.github.io/precip/"
@@ -84,15 +94,15 @@
   <p><strong>Result:</strong> Previously observed 1995 to 2011 trends showed agriculture, rangeland, and upland forests down 49%, 56%, and 27%, with residential up 22% and built areas up 8%. The model projected 2012 to 2016 residential growth mostly as small additions around existing neighborhoods, with the largest new blocks in the rural northeast. Residential growth coincided with agricultural decline, mostly in the northeast.</p>
   <div class="maps">
     <figure>
-      <a href="studyarea.jpg"><img src="studyarea.jpg" alt="Map of the study area: a 796-square-kilometer subbasin of the Tampa Bay Watershed in west-central Florida, outlined in black, with the Tampa city limits dashed and the watershed's two natural subbasins shaded"></a>
+      <a href="images/studyarea.jpg"><img src="images/studyarea.jpg" alt="Map of the study area: a 796-square-kilometer subbasin of the Tampa Bay Watershed in west-central Florida, outlined in black, with the Tampa city limits dashed and the watershed's two natural subbasins shaded"></a>
       <figcaption><em>Study area: a 796-km<sup>2</sup> subbasin of the Tampa Bay Watershed in west-central Florida, defined as the land that drains to the City of Tampa. Because the city is not a natural hydrologic unit, the study subbasin overlaps two of the watershed's natural subbasins. Click to enlarge.</em></figcaption>
     </figure>
     <figure>
-      <a href="nondevlands.jpg"><img src="nondevlands.jpg" alt="Map of land unavailable for development in the Tampa study subbasin: trails, public pinelands, cemeteries, state parks, local and county parks, water management district lands, and other conservation and managed lands, with the largest areas in the northeast"></a>
+      <a href="images/nondevlands.jpg"><img src="images/nondevlands.jpg" alt="Map of land unavailable for development in the Tampa study subbasin: trails, public pinelands, cemeteries, state parks, local and county parks, water management district lands, and other conservation and managed lands, with the largest areas in the northeast"></a>
       <figcaption><em>Land unavailable for development: parks, public pinelands, conservation and managed lands, cemeteries, and trails. The model holds these areas fixed, so they cannot change. They cover about 17% of the study subbasin. Click to enlarge.</em></figcaption>
     </figure>
     <figure>
-      <a href="residential_2011-2016.jpg"><img src="residential_2011-2016.jpg" alt="Map of residential land in the Tampa study subbasin: residential land observed in 2011 in gray and land the model projected to become residential by 2016 in red, with the largest new areas in the rural northeast"></a>
+      <a href="images/residential_2011-2016.jpg"><img src="images/residential_2011-2016.jpg" alt="Map of residential land in the Tampa study subbasin: residential land observed in 2011 in gray and land the model projected to become residential by 2016 in red, with the largest new areas in the rural northeast"></a>
       <figcaption><em>Projected expansion of residential land in a subbasin of the Tampa Bay Watershed, 2011 to 2016. I ran the land-use and land cover change model for all nine land cover classes. I show residential land here as one example to illustrate the larger analysis. Gray is residential land observed in 2011, and red is residential land the model projected to be added by 2016. For full results for all nine classes, please see &ldquo;Projecting Land-Use and Land Cover Change in a Subtropical Urban Watershed,&rdquo; Malone et al. 2018, in Urban Science. Click to enlarge.</em></figcaption>
     </figure>
   </div>
@@ -103,7 +113,7 @@
   <p><strong>Problem:</strong> Automated classifications of historical aerial images using a GIS are notoriously difficult due to photographic distortions, wear, angle inconsistencies and spectral similarities of different classes in grayscale photographs. Aerial photographs of Baltimore from 1927 and 1953 needed to be georectified and classified before they could be used in urban landscape studies.</p>
   <p><strong>What I did:</strong> I developed a workflow then supervised and trained students, including NSF Research Experience for Undergraduates and U.S. Forest Service project participants, to georectify, digitize, and classify the imagery into land-use/land cover datasets.</p>
   <p><strong>Result:</strong> The georectified mosaics and the land-use/land cover classifications for both years are published and publicly available through the Environmental Data Initiative. See links below.</p>
-  <a href="1927-balt.jpg"><img src="1927-balt.jpg" alt="Georectification of 93 historical aerial images of 1927 Baltimore beside its land-use and land cover classification"></a>
+  <a href="images/1927-balt.jpg"><img src="images/1927-balt.jpg" alt="Georectification of 93 historical aerial images of 1927 Baltimore beside its land-use and land cover classification"></a>
  <p><em>Georectification of 93 historical aerial images of 1927 Baltimore beside its land-use and land cover classification. Click to enlarge.</em></p>
   <div style="position:relative; padding-bottom:56.25%; height:0; margin:12px 0;">
   <iframe src="https://www.youtube.com/embed/Y9kXesr6xb0"
@@ -119,6 +129,81 @@
     <a href="https://doi.org/10.6073/pasta/07f2a5bbd47265d0f86b4c32c8c88b53">land-use/land cover</a>
   </p>
 </div>
+<h2>Maps Gallery</h2>
+<p>Selected maps I made for research projects. Click any map to enlarge.</p>
+
+<div class="project">
+  <h3>NSF Critical Zone Collaborative Network: five urban watersheds</h3>
+  <div class="maps">
+    <figure>
+      <a href="images/czregion.jpg"><img loading="lazy" src="images/czregion.jpg" alt="Regional map of the U.S. East Coast from Philadelphia to Raleigh showing impervious surface in red over terrain, the five study watersheds outlined in black, and a dashed line marking the Fall Zone"></a>
+      <figcaption><em>Study watersheds of the NSF Critical Zone Collaborative Network (award 2012340), from Pennsylvania to North Carolina, shown over impervious surface (red) and terrain. The dashed line is the Fall Zone, the transition between the Piedmont and the Coastal Plain. I was the project&rsquo;s data manager and made the maps shown here. Click to enlarge.</em></figcaption>
+    </figure>
+  </div>
+  <div class="thumbs">
+    <figure>
+      <a href="images/pennypack.jpg"><img loading="lazy" src="images/pennypack.jpg" alt="Map of the Pennypack Creek watershed with percent impervious surface, streams, and two stream gages"></a>
+      <figcaption>Pennypack Creek, PA</figcaption>
+    </figure>
+    <figure>
+      <a href="images/deadrun.jpg"><img loading="lazy" src="images/deadrun.jpg" alt="Map of the Dead Run watershed with percent impervious surface, streams, and six stream gages"></a>
+      <figcaption>Dead Run, MD</figcaption>
+    </figure>
+    <figure>
+      <a href="images/anacostia.jpg"><img loading="lazy" src="images/anacostia.jpg" alt="Map of the Anacostia Northwest Branch watershed with percent impervious surface, streams, and two stream gages"></a>
+      <figcaption>Anacostia NW Branch, MD</figcaption>
+    </figure>
+    <figure>
+      <a href="images/difficultrun.jpg"><img loading="lazy" src="images/difficultrun.jpg" alt="Map of the Difficult Run watershed with percent impervious surface, streams, and three stream gages"></a>
+      <figcaption>Difficult Run, VA</figcaption>
+    </figure>
+    <figure>
+      <a href="images/swiftcreek.jpg"><img loading="lazy" src="images/swiftcreek.jpg" alt="Map of the Swift Creek watershed with percent impervious surface, streams, and one stream gage"></a>
+      <figcaption>Swift Creek, NC</figcaption>
+    </figure>
+  </div>
+  <p><em>The five study watersheds, north to south. Each map shows percent impervious surface, streams, and stream gage locations. Click to enlarge.</em></p>
+</div>
+
+<div class="project">
+  <h3>Impervious surface at two scales: the Baltimore region and the Dead Run watershed</h3>
+  <div class="maps">
+    <figure>
+      <a href="images/regionalimp.jpg"><img loading="lazy" src="images/regionalimp.jpg" alt="Map of the Patapsco, Gwynns Falls, and Gunpowder watersheds around Baltimore showing percent impervious surface, streams, and open water, with an inset locating the area in the Chesapeake Bay watershed"></a>
+      <figcaption><em>Percent impervious surface in the Patapsco, Gwynns Falls, and Gunpowder watersheds around Baltimore. The inset shows where the area sits within the Chesapeake Bay watershed. Click to enlarge.</em></figcaption>
+    </figure>
+    <figure>
+      <a href="images/drimp.jpg"><img loading="lazy" src="images/drimp.jpg" alt="Map of the Dead Run watershed and its nested sub-watersheds DR1 through DR5 and Dead Run at Franklintown, with stream gages, streams, and percent impervious surface in grayscale"></a>
+      <figcaption><em>The Dead Run watershed in Baltimore County at a much finer scale (the scale bar spans 3 km instead of 40 km): Dead Run at Franklintown and its five nested sub-watersheds (DR1 to DR5), each draining to a stream gage, over the same impervious surface data. Click to enlarge.</em></figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="project">
+  <h3>Dead Run at Franklintown land cover, 2016 and 2022</h3>
+  <div class="pair">
+    <figure>
+      <a href="images/dr-lulc-2016.jpg"><img loading="lazy" src="images/dr-lulc-2016.jpg" alt="Land cover map of the Dead Run watershed at Franklintown in 2016 in ten classes, with an inset locating the watershed in Baltimore County"></a>
+    </figure>
+    <figure>
+      <a href="images/dr-lulc-2022.jpg"><img loading="lazy" src="images/dr-lulc-2022.jpg" alt="Land cover map of the Dead Run watershed at Franklintown in 2022 in ten classes, with an inset locating the watershed in Baltimore County"></a>
+    </figure>
+  </div>
+  <p><em>Land cover of the Dead Run watershed at Franklintown in 2016 (left) and 2022 (right), mapped in ten classes from the Chesapeake Conservancy 1-meter high-resolution land cover datasets. Click to enlarge.</em></p>
+  <figure class="wide">
+    <a href="images/spreadsheet.jpg"><img loading="lazy" src="images/spreadsheet.jpg" alt="Table of impervious cover, canopy cover, and percent area by land cover class in 2016 and 2022 for the Franklintown watershed and its five nested sub-watersheds DR1 through DR5"></a>
+    <figcaption><em>Impervious cover, canopy cover, and percent area by land cover class for the Franklintown watershed and its five nested sub-watersheds (DR1 to DR5), 2016 and 2022. Click to enlarge.</em></figcaption>
+  </figure>
+</div>
+
+<div class="project">
+  <h3>DR5 elevation and hillshade</h3>
+  <figure class="wide">
+    <a href="images/dem-hillshade.jpg"><img loading="lazy" src="images/dem-hillshade.jpg" alt="Two maps of the DR5 sub-watershed: elevation in grayscale on the left and hillshade on the right, each with streams in blue and an inset locating DR5 within the Franklintown watershed"></a>
+    <figcaption><em>Elevation (left) and hillshade (right) of DR5, a 1.64-km<sup>2</sup> sub-watershed of Dead Run at Franklintown, from the 2015 Baltimore County DEM (State of Maryland Geographic Information Office). Blue lines are streams. The inset locates DR5 within the Franklintown watershed. Click to enlarge.</em></figcaption>
+  </figure>
+</div>
+
 <h2>Other Published Spatial Datasets</h2>
 <p>Spatial datasets I created, processed, and/or documented before publishing them for public use. The watershed boundaries were delineated from LiDAR and DEM data.</p>
 
