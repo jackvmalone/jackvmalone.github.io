@@ -37,7 +37,7 @@
 <p>GIS and data management professional | Greensboro, NC</p>
 <p><a href="mailto:jvmalone7@gmail.com">Email</a> |
    <a href="https://www.linkedin.com/in/jack-v-malone/">LinkedIn</a> |
-   <a href="resume.pdf">Resume (PDF)</a></p>
+   <a href="files/resume.pdf">Resume (PDF)</a></p>
 <p>GIS and data professional with 10 years managing spatial data, databases, and technology for a university research center, and 18 years of combined academic and professional work in GIS, data management, and IT. I develop Python/ArcPy automation and geoprocessing workflows, design databases and websites, and build spatial and statistical models. I have collaborated with multiple federal, state, and local agencies and serve on a North Carolina town advisory committee. I hold a Ph.D. in Forest Resources and Conservation with a focus on urban ecology and GIS, an M.S. in Information Systems and Operations Management, and a B.A. in Economics.</p>
 <h2>Example Projects</h2>
 
@@ -47,9 +47,9 @@
   <p><strong>What I did:</strong> I developed a Python/ArcPy workflow, and with student assistance, built an iterative algorithm that connects to a SQLite database of temperature values, maps temperatures for all 200 sites at a single time-step, and repeats the process at five-minute increments for any date range. The maps are then assembled into an animation using video editing software.</p>
   <p><strong>Result:</strong> The workflow automates the creation of hundreds of maps that even a short animation would require. It was published in <em>Hydrological Processes</em> (2025), and the data and code are on HydroShare. See links below.</p>
   <video controls playsinline preload="metadata" style="display:block; width:85%; max-width:100%; height:auto; margin:12px auto;">
-  <source src="storm-animation.mp4#t=0.001" type="video/mp4">
+  <source src="files/storm-animation.mp4#t=0.001" type="video/mp4">
   Your browser does not support embedded video.
-  <a href="storm-animation.mp4">Download the animation (MP4)</a>.
+  <a href="files/storm-animation.mp4">Download the animation (MP4)</a>.
 </video>
 <p><em>Example animation of a summer storm in the Dead Run watershed in Baltimore, MD: a sudden rise in stream temperature caused by stormwater runoff. The animation begins with relative temperature stability, then shows a flash temperature increase from the storm and subsequent return to stability. This animation represents 19 hours using 228 maps, with each map representing one 5-minute increment. Click to play.</em></p>
   <figure style="margin:12px 0;">
@@ -67,21 +67,22 @@
 </div>
 
 <div class="project">
-  <h3>Example 2: Live precipitation dashboard</h3>
-  <p><strong>Role:</strong> Designer and developer, responsible for data pipeline, website, and documentation<br>
-  <strong>Tools:</strong> Campbell Scientific LoggerNet, Python, GitHub Pages, JavaScript</p>
-  <p><strong>Problem:</strong> Researchers at the institute wanted a way to view graphs of cumulative precipitation at their field sites from anywhere. Raw data from tipping-bucket rain gages (two gages at each site) are streamed in to CUERE in tabular form using LoggerNet. The workflow needed to convert these raw files into a readable and usable format, then upload the converted data to a website that could then graph the data for each gage according to the user's selected site and selected date range.</p>
+  <h3>Example 2: Precipitation data workflow, from field gages to Power BI</h3>
+  <p><strong>Role:</strong> Designer and developer, responsible for the data pipeline, website, Power BI report, and documentation<br>
+  <strong>Tools:</strong> Campbell Scientific LoggerNet, Python, GitHub Pages, JavaScript, Power BI (DAX)</p>
+  <p><strong>Problem:</strong> Tipping-bucket rain gages at the institute's field sites (two gages at each site) stream raw data to CUERE in tabular form using LoggerNet. Raw data are not clean data: they can contain duplicates and false tips, for example when water is added to a gage during cleaning. The field technician needed a way to look at the incoming data from anywhere to spot these problems, so the research team could QA/QC the data into a final dataset. The workflow needed to convert the raw files into a readable format, then publish them to a website that graphs each gage for the user's selected site and date range.</p>
   <p><strong>What I built:</strong></p>
   <ul>
     <li><strong>Automated processing.</strong> A Python script converts the raw LoggerNet output into clean, standard-format files every hour, for both sites.</li>
     <li><strong>Automatic publishing.</strong> After each conversion, a second script pushes the updated files to a GitHub repository, so the website always reflects the latest data without anyone touching it.</li>
-    <li><strong>Interactive site.</strong> The website reads those files and graphs cumulative precipitation for any date range the user selects, with controls to switch between sites and gages.</li>
+    <li><strong>QA/QC viewer.</strong> The website reads those files and graphs raw cumulative precipitation for any date range the user selects, with controls to switch between sites and gages, so a technician can spot duplicates, cleaning events, and gaps at a glance.</li>
+    <li><strong>Power BI report.</strong> I built a report on the published, quality-controlled version of this data, the eight-station Baltimore Ecosystem Study precipitation dataset, which I co-authored. I wrote DAX measures for cumulative rainfall, and the report compares storms across stations and years (below).</li>
     <li><strong>Handoff documentation.</strong> I wrote two guides: a technical system guide, and a plain-language operations guide covering the workflow, a diagram of how the pieces connect, and routine maintenance.</li>
     <li><strong>Low-maintenance hosting.</strong> I hosted the site as static files on GitHub Pages, which keeps it fast and free and requires almost no maintenance.</li>
   </ul>
-  <p><strong>Result:</strong> The research team can check rainfall totals from anywhere, whether they are out in the field or in the lab.</p>
+  <p><strong>Result:</strong> The field technician and research team can check incoming data from anywhere, in the field or in the lab, and see problems that need cleaning up before the data are published.</p>
   <a href="images/precip-dead-run-summer-2023.jpg"><img src="images/precip-dead-run-summer-2023.jpg" alt="Step graph of cumulative rainfall at Dead Run near Catonsville from June to August 2023, showing two rain gages with closely matching totals of about 12 inches"></a>
-  <p><em>Example graph showing summer precipitation (June to August) for Baltimore in 2023, from the Dead Run rain gages: about 12 inches over 92 days, with the two gages tracking closely. Click to enlarge.</em></p>
+  <p><em>The viewer showing raw data: summer precipitation (June to August) in 2023 from the Dead Run rain gages, about 12 inches over 92 days, with the two gages tracking closely. Click to enlarge.</em></p>
   <div style="margin:12px 0;">
     <iframe src="https://cuere-data.github.io/precip/"
             title="Live cumulative precipitation graph for the DR5 and UMBC rain gages"
@@ -89,6 +90,20 @@
             loading="lazy"></iframe>
   </div>
   <p><em>Live site: choose a date range to graph cumulative rainfall. <a href="https://cuere-data.github.io/precip/">Open the full site in a new tab</a>.</em></p>
+  <p><strong>Power BI report on the published data:</strong> The research team quality-controls the raw gage data and publishes it as the Baltimore Ecosystem Study dataset <em>Precipitation measurements at eight stations</em> (Welty and Malone 2018, Environmental Data Initiative, <a href="https://doi.org/10.6073/pasta/6324efdcbd13f84cad9ed0cf2d26b013">doi:10.6073/pasta/6324efdcbd13f84cad9ed0cf2d26b013</a>). I built a Power BI report on the 2012&ndash;2017 data from all eight stations. Each station has two independent gages, and the report shows their average. I wrote DAX measures for cumulative rainfall. <a href="files/Precip.pbix">Download the Power BI file</a> to explore it interactively (opens in Power BI Desktop).</p>
+  <figure class="wide">
+    <a href="images/precip-powerbi-carroll-park-aug-2014.png"><img src="images/precip-powerbi-carroll-park-aug-2014.png" alt="Power BI report page showing a step graph of cumulative rainfall at the Carroll Park Golf Course station for August 2014, with a total of 7.57 inches and one large jump on August 12" loading="lazy"></a>
+    <figcaption><em>Cumulative rainfall at the Carroll Park Golf Course station in August 2014. On August 12, 6.3 inches fell in one day, more than 80% of the month's 7.57 inches. Click to enlarge.</em></figcaption>
+  </figure>
+  <figure class="wide">
+    <a href="images/precip-powerbi-storm-2014-08-12.png"><img src="images/precip-powerbi-storm-2014-08-12.png" alt="Power BI report page with a bar chart of total rainfall on August 12, 2014 at eight stations near Baltimore, from 6.30 inches at Carroll Park Golf Course to 1.71 inches at Oregon Ridge Park" loading="lazy"></a>
+    <figcaption><em>The same storm at all eight stations. Rainfall on August 12, 2014 ranged from 6.3 inches at Carroll Park to 1.7 inches at Oregon Ridge Park, more than three and a half times as much. At BWI the storm brought 6.3 inches, the second-highest daily total there since records began in 1871. Click to enlarge.</em></figcaption>
+  </figure>
+  <figure class="wide">
+    <a href="images/precip-powerbi-carroll-park-2012-2017.png"><img src="images/precip-powerbi-carroll-park-2012-2017.png" alt="Power BI report page with one cumulative rainfall line per year from 2012 to 2017 at the Carroll Park Golf Course station, by week of the year, with 2014 ending highest" loading="lazy"></a>
+    <figcaption><em>Year-by-year cumulative rainfall at Carroll Park, 2012&ndash;2017. 2014 was the wettest of the six years, at 46.5 inches against 30.6 to 39.6 in the others, with the August 12 storm visible as the steep step in mid-August. Click to enlarge.</em></figcaption>
+  </figure>
+  <p><em>Data: Baltimore Ecosystem Study, Precipitation measurements at eight stations (Welty and Malone 2018, Environmental Data Initiative).</em></p>
 </div>
 
 <div class="project">
