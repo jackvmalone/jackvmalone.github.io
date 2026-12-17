@@ -70,6 +70,9 @@ section[id] { scroll-margin-top: 72px; }
 .btn.primary { background: var(--warm); color: #fff; }
 .btn.ghost { border: 2px solid #8fb2d4; color: #fff; }
 .hero a.btn { color: #fff; }
+.btn.copybtn { background: none; font-family: var(--body); cursor: pointer; }
+.btn.copybtn:hover { border-color: #fff; }
+.copyl { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
 .mapframe { margin: 0; }
 .mapframe button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,.35); }
 .mapframe img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 0%; }
@@ -237,6 +240,7 @@ dialog.lightbox img { margin: 0 auto; max-height: 72vh; width: auto; object-fit:
         <a class="btn primary" href="#projects" target="_self">See my projects</a>
         <a class="btn ghost" href="https://www.linkedin.com/in/jack-v-malone/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn ghost" href="mailto:jvmalone7@gmail.com">Email</a>
+        <button class="btn ghost copybtn" type="button" data-copy>Copy email address</button>
       </div>
     </div>
     <figure class="mapframe">
@@ -434,7 +438,7 @@ dialog.lightbox img { margin: 0 auto; max-height: 72vh; width: auto; object-fit:
 </section>
 
 <footer>
-  <div class="wrap">Full CV available upon request. <a href="mailto:jvmalone7@gmail.com">Email me</a></div>
+  <div class="wrap">Full CV available upon request. <a href="mailto:jvmalone7@gmail.com">Email me</a> or <button class="copyl" type="button" data-copy>copy my email address</button>.</div>
 </footer>
 
 <!-- Example 1 -->
@@ -563,6 +567,25 @@ document.addEventListener('click', function (e) {
   document.getElementById('lbt').textContent = c[0];
   document.getElementById('lbcap').textContent = c[1];
   openDialog(lb);
+});
+
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  var label = b.textContent;
+  b.addEventListener('click', function () {
+    var a = document.querySelector('a[href^="mailto:"]'), addr = a ? a.getAttribute('href').replace('mailto:', '') : '';
+    function done(ok) {
+      b.textContent = ok ? 'Copied!' : addr;
+      setTimeout(function () { b.textContent = label; }, ok ? 2000 : 8000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(addr).then(function () { done(true); }, function () { done(false); });
+    } else {
+      var t = document.createElement('textarea'); t.value = addr; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select(); var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(t); done(ok);
+    }
+  });
 });
 
 var SITES = {
