@@ -137,7 +137,9 @@ ul.tags { padding: 0; margin: 0; }
 .live .foot button.btn { border: 2px solid var(--green); background: none; color: var(--ink); font: 700 17px var(--body); cursor: pointer; }
 /* study-site map and slider */
 .sitemap { display: flex; gap: 12px 32px; justify-content: center; align-items: flex-start; flex-wrap: wrap; margin-top: 18px; }
-.smap { position: relative; width: min(340px, 100%); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fff; }
+.mapcol { width: min(340px, 100%); }
+.clickcue { margin: 10px 0 0; text-align: center; font: 700 20px var(--display); color: var(--ink); }
+.smap { position: relative; width: 100%; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fff; }
 .smap img { width: 100%; }
 .pin { position: absolute; width: 30px; height: 30px; padding: 0; transform: translate(-50%, -50%); border-radius: 50%; border: 3px solid #fff; background: transparent; box-shadow: 0 0 0 2px var(--deep), inset 0 0 0 2px var(--deep); cursor: pointer; }
 .pin:hover { border-color: #ffd9cc; box-shadow: 0 0 0 2px var(--warm), inset 0 0 0 2px var(--warm); }
@@ -344,6 +346,7 @@ dialog.lightbox img { margin: 0 auto; max-height: 72vh; width: auto; object-fit:
     <div class="group">
       <h3>NSF Critical Zone Collaborative Network: five urban watersheds</h3>
       <div class="sitemap">
+        <div class="mapcol">
         <div class="smap">
           <img loading="lazy" src="images/czregion.jpg" alt="Regional map from Philadelphia to Raleigh showing the five study watersheds">
           <button class="pin" type="button" data-site="pennypack" style="left:67.8%;top:4.1%" aria-label="Pennypack Creek, PA" title="Pennypack Creek, PA"></button>
@@ -351,6 +354,8 @@ dialog.lightbox img { margin: 0 auto; max-height: 72vh; width: auto; object-fit:
           <button class="pin" type="button" data-site="anacostia" style="left:33.5%;top:28.2%" aria-label="Anacostia NW Branch, MD" title="Anacostia NW Branch, MD"></button>
           <button class="pin" type="button" data-site="difficultrun" style="left:28.4%;top:31.2%" aria-label="Difficult Run, VA" title="Difficult Run, VA"></button>
           <button class="pin" type="button" data-site="swiftcreek" style="left:12.5%;top:90.6%" aria-label="Swift Creek, NC" title="Swift Creek, NC"></button>
+        </div>
+        <p class="clickcue">Click a site!</p>
         </div>
         <div class="spanel">
           <p class="pick">Select a watershed on the map, or from the list, to see its map and enlarge it.</p>
