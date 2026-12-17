@@ -64,7 +64,8 @@ section[id] { scroll-margin-top: 72px; }
 .hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; padding-block: 48px; }
 .hero h1 { font-size: clamp(34px, 5vw, 56px); letter-spacing: -0.5px; }
 .hero .role { margin: 12px 0 0; font: 600 18px var(--body); color: #b9d3ea; }
-.hero .pitch { margin: 18px 0 0; font-size: 20px; max-width: 34ch; color: #eaf2f9; }
+.hero .pitch { margin: 18px 0 0; font-size: 20px; max-width: 540px; color: #eaf2f9; text-wrap: pretty; }
+.hero .sub { margin: 14px 0 0; font-size: 20px; max-width: 540px; color: #eaf2f9; text-wrap: pretty; }
 .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
 .hero .actions .btn { padding: 8px 14px; font-size: 16px; }
 .hero .actions { gap: 8px; }
@@ -84,9 +85,9 @@ section[id] { scroll-margin-top: 72px; }
 
 <style>
 /* intro and numbers */
-.intro { padding-block: 44px 8px; }
+.intro { padding-block: 32px 8px; }
 .intro p { margin: 0; max-width: 62ch; font-size: 21px; }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .stat { background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--green); border-radius: 6px; padding: 16px 20px; }
 .stat b { display: block; font: 700 clamp(30px, 4.2vw, 44px)/1.05 var(--display); color: var(--head); font-variant-numeric: tabular-nums; }
 .stat:last-child b { font-size: clamp(24px, 3.1vw, 34px); padding-block: 6px; white-space: nowrap; }
@@ -154,7 +155,8 @@ ul.tags { padding: 0; margin: 0; }
 .sdetail { margin-top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: flex; gap: 16px; align-items: flex-start; }
 .sdetail .thumb { flex: none; width: 120px; }
 .sdetail h4 { margin: 0; font: 700 20px var(--display); color: var(--head); }
-.sdetail .area { margin: 2px 0 10px; color: var(--muted); font-size: 16px; }
+.sdetail .area { margin: 2px 0 8px; color: var(--muted); font-size: 16px; }
+.sdetail .ctx { margin: 0; font-size: 17px; line-height: 1.5; }
 .sdetail .rel { margin: 10px 0 4px; font: 700 13px var(--body); text-transform: uppercase; letter-spacing: .08em; color: var(--warm); }
 .sdetail ul { list-style: none; margin: 0; padding: 0; }
 .sdetail li { margin: 4px 0; }
@@ -239,7 +241,8 @@ dialog.lightbox img { margin: 0 auto; max-height: 72vh; width: auto; object-fit:
     <div>
       <h1>Jack V. Malone</h1>
       <p class="role">Technology, GIS, and data professional | Greensboro, NC</p>
-      <p class="pitch">I lead the technology, data, and GIS work at a university research center, hiring, training, and supervising GIS assistants, student interns, and volunteers while working with a number of municipal agencies and research collaborators.</p>
+      <p class="pitch">I lead the technology, data, and GIS work at an urban environmental and hydrologic research center, hiring, training, and supervising GIS assistants, student interns, and volunteers while working with a number of municipal agencies and research collaborators.</p>
+      <p class="sub">I manage spatial data, databases, and technology that give researchers and municipal partners reliable data for planning, analysis, and decision-making. I build the workflows that turn raw measurements into published maps, datasets, and reports, using whichever tools fit the project, including Python, SQL, ArcGIS, and Power BI.</p>
       <div class="actions">
         <a class="btn primary" href="#projects" target="_self">See my projects</a>
         <a class="btn ghost" href="https://www.linkedin.com/in/jack-v-malone/" target="_blank" rel="noopener">LinkedIn</a>
@@ -258,7 +261,6 @@ dialog.lightbox img { margin: 0 auto; max-height: 72vh; width: auto; object-fit:
 
 <section class="intro">
   <div class="wrap">
-    <p>I manage spatial data, databases, and technology that give researchers and municipal partners reliable data for planning, analysis, and decision-making. I build the workflows that turn raw measurements into published maps, datasets, and reports, using whichever tools fit the project, including Python, SQL, ArcGIS, and Power BI.</p>
     <div class="stats">
       <div class="stat"><b>18 years</b><span>of combined experience in GIS, data management, and IT</span></div>
       <div class="stat"><b>10 years</b><span>managing spatial data, databases, and technology for a university research center</span></div>
@@ -596,14 +598,14 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {
 });
 
 var SITES = {
-  pennypack: { name: "Pennypack Creek, PA", area: "Philadelphia area", map: "pennypack", links: [] },
-  deadrun: { name: "Dead Run, MD", area: "Baltimore area", map: "deadrun", links: [] },
-  anacostia: { name: "Anacostia NW Branch, MD", area: "Washington, DC area", map: "anacostia", links: [] },
-  difficultrun: { name: "Difficult Run, VA", area: "Washington, DC area", map: "difficultrun", links: [] },
-  swiftcreek: { name: "Swift Creek, NC", area: "Raleigh area", map: "swiftcreek", links: [] }
+  pennypack: { name: "Pennypack Creek, PA", area: "Philadelphia area", map: "pennypack", about: "Pennypack Creek drains about 56 square miles of southeastern Pennsylvania, roughly 30% of it in Philadelphia County, and empties into the Delaware River in Philadelphia, a city of 1.6 million people (2020 Census).", links: [] },
+  deadrun: { name: "Dead Run, MD", area: "Baltimore area", map: "deadrun", about: "Dead Run is a small urban creek in Baltimore County, Maryland. The Franklintown stream gage sits 0.3 miles west of the Baltimore City line. Baltimore had about 586,000 residents in 2020.", links: [] },
+  anacostia: { name: "Anacostia NW Branch, MD", area: "Washington, DC area", map: "anacostia", about: "The Northwest Branch starts in the rural edge of Montgomery County, Maryland, runs through dense suburbs such as Silver Spring and Takoma Park, and joins the Northeast Branch to form the Anacostia River, which flows into Washington, DC (about 690,000 residents in 2020). The watershed covers about 52 square miles.", links: [] },
+  difficultrun: { name: "Difficult Run, VA", area: "Washington, DC area", map: "difficultrun", about: "At 58 square miles, Difficult Run is the largest watershed in Fairfax County (1,150,309 residents in 2020), Virginia, outside the Capital Beltway. The stream ends near Great Falls Park, where it drains to the Potomac River upstream of Washington, DC.", links: [] },
+  swiftcreek: { name: "Swift Creek, NC", area: "Raleigh area", map: "swiftcreek", about: "Swift Creek starts in the town of Cary, North Carolina, and flows east through Lake Wheeler and Lake Benson, which supply drinking water to Raleigh and Garner, before reaching the Neuse River. Raleigh had about 474,000 residents (2020 estimate).", links: [] }
 };
 function showSite(id) {
-  var s = SITES[id], h = '<button class="thumb" type="button" data-lightbox="' + s.map + '"><img src="images/' + s.map + '.jpg" alt="' + s.name + ' map"><span>Open map</span></button><div><h4>' + s.name + '</h4><p class="area">' + s.area + '</p>';
+  var s = SITES[id], h = '<button class="thumb" type="button" data-lightbox="' + s.map + '"><img src="images/' + s.map + '.jpg" alt="' + s.name + ' map"><span>Open map</span></button><div><h4>' + s.name + '</h4><p class="area">' + s.area + '</p><p class="ctx">' + s.about + '</p>';
   if (s.links.length) {
     h += '<p class="rel">Related work</p><ul>';
     s.links.forEach(function (l) {
@@ -615,7 +617,7 @@ function showSite(id) {
   document.querySelectorAll('[data-site]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.site === id ? 'true' : 'false'); });
 }
 document.querySelectorAll('[data-site]').forEach(function (b) { b.addEventListener('click', function () { showSite(b.dataset.site); }); });
-showSite('deadrun');
+showSite('swiftcreek');
 
 var cs = document.getElementById('cstack'), ctop = cs.querySelector('.top'), chand = cs.querySelector('.chandle'), crange = document.getElementById('crange'), cdrag = false;
 function setC(v) { v = Math.max(0, Math.min(100, v)); ctop.style.clipPath = 'inset(0 ' + (100 - v) + '% 0 0)'; chand.style.left = v + '%'; crange.value = v; }
