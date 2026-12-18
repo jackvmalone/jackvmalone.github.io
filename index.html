@@ -369,7 +369,7 @@ dialog.lightbox img { margin: 0 auto; max-height: 72vh; width: auto; object-fit:
             <li><button type="button" data-site="swiftcreek" aria-pressed="false">Swift Creek, NC</button></li>
           </ul>
           <div class="sdetail" id="sdetail" aria-live="polite"></div>
-          <p class="hint" style="margin-top:12px"><button class="lk" type="button" data-lightbox="czregion" style="font:600 16px var(--body);color:var(--head);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer">Enlarge the regional map</button></p>
+          <p class="hint" style="margin-top:12px"><button class="lk" type="button" data-lightbox="czregion" style="font:600 16px var(--body);color:var(--head);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer">Enlarge the regional map</button><span class="backwrap" id="backwrap" hidden> &nbsp;·&nbsp; <button class="lk" id="backmap" type="button" style="font:600 16px var(--body);color:var(--head);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer">↑ Back to the map</button></span></p>
         </div>
       </div>
       <div class="grid">
@@ -616,7 +616,30 @@ function showSite(id) {
   document.getElementById('sdetail').innerHTML = h + '</div>';
   document.querySelectorAll('[data-site]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.site === id ? 'true' : 'false'); });
 }
-document.querySelectorAll('[data-site]').forEach(function (b) { b.addEventListener('click', function () { showSite(b.dataset.site); }); });
+function isStacked() {
+  var mc = document.querySelector('.mapcol'), sp = document.querySelector('.spanel');
+  return !!(mc && sp && sp.getBoundingClientRect().top >= mc.getBoundingClientRect().bottom - 5);
+}
+function syncBack() { var w = document.getElementById('backwrap'); if (w) w.hidden = !isStacked(); }
+window.addEventListener('resize', syncBack);
+function scrollToY(y) {
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: y, behavior: calm ? 'auto' : 'smooth' });
+}
+document.getElementById('backmap').addEventListener('click', function () {
+  var nav = document.querySelector('.nav'), t = document.querySelector('.clickcue') || document.querySelector('.mapcol');
+  scrollToY(t.getBoundingClientRect().top + window.pageYOffset - (nav ? nav.offsetHeight : 0) - 12);
+});
+function revealSite() {
+  var mc = document.querySelector('.mapcol'), sp = document.querySelector('.spanel'), d = document.getElementById('sdetail'), nav = document.querySelector('.nav');
+  if (!mc || !sp || !d) return;
+  syncBack();
+  if (!isStacked()) return;
+  var y = d.getBoundingClientRect().top + window.pageYOffset - (nav ? nav.offsetHeight : 0) - 12;
+  scrollToY(y);
+}
+syncBack();
+document.querySelectorAll('[data-site]').forEach(function (b) { b.addEventListener('click', function () { showSite(b.dataset.site); revealSite(); }); });
 showSite('swiftcreek');
 
 var cs = document.getElementById('cstack'), ctop = cs.querySelector('.top'), chand = cs.querySelector('.chandle'), crange = document.getElementById('crange'), cdrag = false;
