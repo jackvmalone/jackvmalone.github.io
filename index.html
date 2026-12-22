@@ -119,6 +119,7 @@ section[id] { scroll-margin-top: 72px; }
 .tags li { list-style: none; font-size: 14px; font-weight: 600; background: color-mix(in srgb, var(--green) 14%, var(--card)); color: var(--ink); border-radius: 999px; padding: 2px 10px; }
 ul.tags { padding: 0; margin: 0; }
 .card .more { color: var(--head); font-weight: 700; font-size: 16px; }
+@media (min-width: 761px) { .card.wide { grid-column: 1 / -1; flex-direction: row; } .card.wide .tile { flex: 0 0 52%; height: auto; min-height: 250px; } }
 @media (max-width: 760px) { .cards { grid-template-columns: 1fr; } }
 </style>
 
@@ -213,6 +214,18 @@ dialog figure { margin: 16px 0; }
 dialog figure img { border: 1px solid var(--line); border-radius: 4px; }
 dialog figure.tall img { max-height: 70vh; width: auto; margin: 0 auto; }
 dialog figcaption { font-size: 16px; color: var(--muted); margin-top: 6px; }
+dialog p.swipe { display: none; font-size: 14px; color: var(--muted); margin: 10px 0 0; }
+@media (max-width: 760px) { dialog p.swipe { display: block; } }
+dialog .tblwrap { overflow-x: auto; margin: 14px 0 6px; -webkit-overflow-scrolling: touch; }
+dialog table.cmp { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 15px; }
+dialog table.cmp th, dialog table.cmp td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+dialog table.cmp thead th { background: rgba(120,150,175,.18); color: var(--ink); font-weight: 700; text-align: center; vertical-align: bottom; }
+dialog table.cmp tbody th { text-align: left; font-weight: 600; white-space: nowrap; }
+dialog table.cmp tr.me th, dialog table.cmp tr.me td { background: rgba(200,67,31,.12); font-weight: 700; }
+dialog table.cmp sup, dialog ol.tnotes sup { font-size: 11px; }
+dialog table.cmp .sr { position: absolute; left: -9999px; }
+dialog ol.tnotes { margin: 8px 0 14px; padding-left: 22px; font-size: 15px; color: var(--muted); }
+dialog ol.tnotes li { margin-bottom: 4px; }
 dialog .links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px; font-weight: 600; }
 dialog a { color: var(--head); }
 dialog.lightbox { width: min(1000px, 100% - 24px); }
@@ -272,10 +285,10 @@ dialog.lightbox img { margin: 0 auto; max-height: 72vh; width: auto; object-fit:
 <section class="block" id="projects">
   <div class="wrap">
     <h2>Example projects</h2>
-    <p class="lede">Four projects, each with the problem, what I did, and the result. Select a card for the full write-up.</p>
+    <p class="lede">Five projects, each with the problem, what I did, and the result. Select a card for the full write-up.</p>
     <div class="cards">
 
-      <button class="card" type="button" data-dialog="d1">
+      <button class="card wide" type="button" data-dialog="d1">
         <div class="tile"><img src="images/ex1-card.jpg" alt="" loading="lazy" style="object-position:50% 50%"><b>Stream sensor readings turned into animated maps</b></div>
         <div class="body">
           <div class="ex">Example 1</div>
@@ -297,10 +310,21 @@ dialog.lightbox img { margin: 0 auto; max-height: 72vh; width: auto; object-fit:
         </div>
       </button>
 
+      <button class="card" type="button" data-dialog="d5">
+        <div class="tile"><img src="images/ex3-surfcity-card.jpg" alt="" loading="lazy" style="object-position:50% 50%"><b>Public tide and shoreline data turned into a Power BI report for a beach town</b></div>
+        <div class="body">
+          <div class="ex">Example 3</div>
+          <h3>Water levels and shoreline change at Surf City, NC</h3>
+          <p>Three Power BI pages built from NOAA and USGS data show how often high water occurs at the nearest tide station, how fast the shoreline is changing, and what combines to produce the biggest flood events.</p>
+          <ul class="tags"><li>ArcGIS Pro</li><li>Power BI (DAX)</li><li>Power Query</li></ul>
+          <span class="more">Read the write-up</span>
+        </div>
+      </button>
+
       <button class="card" type="button" data-dialog="d3">
         <div class="tile"><img src="images/ex3-card.jpg" alt="" loading="lazy" style="object-position:50% 50%"><b>Past land-use and land cover change used to model future development</b></div>
         <div class="body">
-          <div class="ex">Example 3</div>
+          <div class="ex">Example 4</div>
           <h3>Projecting land-use and land cover change for a fast-growing urban watershed</h3>
           <p>The Dyna-CLUE model, parameterized with 16 socioecological datasets, projected 2012 to 2016 residential growth, mostly as small additions around existing neighborhoods.</p>
           <ul class="tags"><li>Dyna-CLUE</li><li>R</li><li>ArcGIS</li></ul>
@@ -311,7 +335,7 @@ dialog.lightbox img { margin: 0 auto; max-height: 72vh; width: auto; object-fit:
       <button class="card" type="button" data-dialog="d4">
         <div class="tile"><img src="images/1927-balt.jpg" alt="" loading="lazy" style="object-position:50% 50%"><b>Historical photos turned into usable, public datasets</b></div>
         <div class="body">
-          <div class="ex">Example 4</div>
+          <div class="ex">Example 5</div>
           <h3>Historical aerial imagery of Baltimore: georectification and land-use/land cover classification</h3>
           <span class="mnote">&#9654; Includes 10-minute presentation</span>
           <p>Georectified mosaics and classifications for 1927 and 1953, published through the Environmental Data Initiative.</p>
@@ -499,9 +523,55 @@ dialog.lightbox img { margin: 0 auto; max-height: 72vh; width: auto; object-fit:
       </div>
 </dialog>
 
-<!-- Example 3 -->
+<!-- Example 3: Surf City -->
+<dialog id="d5" aria-labelledby="d5t">
+  <div class="head"><h2 id="d5t">Example 3: Water levels and shoreline change at Surf City, NC, from public data to a Power BI report</h2><button class="close" type="button" data-close>Close</button></div>
+  <div class="content">
+    <p><strong>Tools:</strong> ArcGIS Pro, Power BI (Power Query, DAX), Excel</p>
+    <h4>Problem</h4>
+    <p>Public data on water levels and shoreline change exist for Surf City, a beach town on Topsail Island, North Carolina, but they come from different agencies, in different units (meters and feet), reference levels, and time periods, and the nearest long-record tide station is about 20 miles away. I wanted to put them on a consistent footing and build a report that answers three plain questions: how often does high water occur, how fast is the shoreline changing, and what combines to produce the biggest flood events?</p>
+    <h4>What I did</h4>
+    <p>I downloaded 21 years (2005 to 2025) of verified high and low tides and monthly mean water levels from NOAA&rsquo;s Wrightsville Beach station, the nearest long-record station, and counted the days the water reached the National Weather Service minor flood level (1.70 ft above mean higher high water, MHHW). In ArcGIS Pro, I selected the USGS shoreline change transects along Surf City&rsquo;s oceanfront (180 long-term and 179 short-term) and converted their rates from meters to feet per year. I identified the 15 biggest flood events, named each from National Weather Service and NOAA event records, and used NOAA&rsquo;s tide predictions to split each one into the predicted tide and the extra water above it (surge). In Power BI, I combined the yearly tide files with Power Query, built a calendar table, wrote DAX measures for high water days and the share of transects eroding, and designed three report pages. I also summarized the same transect rates for the three nearby towns on the map and compiled each town&rsquo;s beach nourishment (sand placement) record from a national database and town records. Before building, I checked the data for date ranges, units, reference levels, duplicates, and gaps.</p>
+    <figure class="tall"><img loading="lazy" src="images/surfcity-locator.jpg" alt="Map of Topsail Island, North Carolina, with Surf City highlighted, the neighboring towns of North Topsail Beach, Topsail Beach and Wrightsville Beach, and the NOAA tide station at Wrightsville Beach about 20 miles to the southwest"><figcaption>Surf City on Topsail Island, North Carolina, with the three towns used for comparison (North Topsail Beach, Topsail Beach, and Wrightsville Beach) and NOAA tide station 8658163 at Wrightsville Beach, about 20 miles to the southwest. Water levels from this station stand in for Surf City.</figcaption></figure>
+    <h4>Result</h4>
+    <p>At the station, monthly mean water level trended upward from 2005 to 2025, and the count of high water days rose from 37 in 2005 to 2009 to 112 in 2021 to 2025 (280 days in all). The highest water level, 4.05 ft above MHHW, came with Hurricane Florence in September 2018.</p>
+    <figure><img loading="lazy" src="images/surfcity-pbi-01-waterlevels.png" alt="Power BI report page showing monthly mean water level from 2005 to 2025 with a linear trend line, and a bar chart of high water days by year"><figcaption>Page 1: water levels at the Wrightsville Beach station, 2005 to 2025. The left chart shows monthly mean water level with a linear trend line. The right chart counts the days each year at or above the minor flood threshold. Counts for 2018 and 2019 are incomplete because NOAA has no data from mid-November 2018 to mid-February 2019. The year slider filters the page.</figcaption></figure>
+    <p>Along Surf City&rsquo;s beach, 65% of the 180 long-term transects (1856 to 2017) show erosion, averaging &minus;0.08 ft per year, but for 81 of them the rate is smaller than its uncertainty, so much of the shoreline has been close to stable over the full record. Short-term rates (about 1997 to 2017) are more negative: 82% of transects eroding, averaging &minus;0.84 ft per year.</p>
+    <figure><img loading="lazy" src="images/surfcity-pbi-02-shorelinechange.png" alt="Power BI report page with a north-to-south scatter plot of shoreline change rates at each transect along Surf City, long-term and short-term, plus cards for average rates and the share of transects eroding"><figcaption>Page 2: shoreline change along Surf City&rsquo;s beach from north to south. Each dot is one USGS measurement transect; values left of zero are eroding and values right of zero are gaining sand. Long-term rates cover 1856 to 2017 and short-term rates cover about 1997 to 2017.</figcaption></figure>
+    <p>To put these rates in context, I compared Surf City with the other three towns on the map. The table gives each town&rsquo;s shoreline change rates in feet per year (negative is eroding, positive is gaining sand; the rates include the effect of any sand placed on the beach) and its beach nourishment record.</p>
+    <p class="swipe">Swipe the table sideways to see all columns.</p>
+    <div class="tblwrap"><table class="cmp">
+      <caption class="sr">Shoreline change rates and beach nourishment for Surf City and three nearby towns</caption>
+      <thead>
+        <tr><th rowspan="2" scope="col">Town</th><th colspan="2" scope="colgroup">Long-term rate (ft/yr)</th><th colspan="2" scope="colgroup">Short-term rate (ft/yr)</th><th colspan="3" scope="colgroup">Beach nourishment<sup>3</sup></th></tr>
+        <tr><th scope="col">Mean</th><th scope="col">Median</th><th scope="col">Mean</th><th scope="col">Median</th><th scope="col">Episodes</th><th scope="col">Years</th><th scope="col">Volume (cu. yd.)</th></tr>
+      </thead>
+      <tbody>
+        <tr class="me"><th scope="row">Surf City</th><td>&minus;0.08</td><td>&minus;0.20</td><td>&minus;0.84</td><td>&minus;0.85</td><td>3</td><td>2020&ndash;2025</td><td>768,000</td></tr>
+        <tr><th scope="row">North Topsail Beach</th><td>&minus;0.63</td><td>&minus;0.46</td><td>&minus;0.78<sup>2</sup></td><td>+0.25<sup>2</sup></td><td>21</td><td>1997&ndash;2026</td><td>5,584,999</td></tr>
+        <tr><th scope="row">Topsail Beach</th><td>+1.05</td><td>+0.28</td><td>+4.63<sup>1</sup></td><td>+2.87<sup>1</sup></td><td>12</td><td>1982&ndash;2021</td><td>5,311,296</td></tr>
+        <tr><th scope="row">Wrightsville Beach</th><td>+0.78</td><td>+0.66</td><td>+0.69</td><td>+1.12</td><td>27</td><td>1939&ndash;2024</td><td>16,956,391</td></tr>
+      </tbody>
+    </table></div>
+    <ol class="tnotes">
+      <li>Topsail Beach&rsquo;s short-term rate covers only about half the town: 74 short-term transects against 152 long-term.</li>
+      <li>For North Topsail Beach&rsquo;s short-term rate, the mean and median point in opposite directions. Most transects gained sand, but a few that eroded heavily pull the mean down.</li>
+      <li>Nourishment sources are mixed. The national beach nourishment database (PSDS, Western Carolina University) undercounts these towns, so each town&rsquo;s totals combine it with town records. Topsail Beach: the town&rsquo;s 2025 management plan from 2010 on (PSDS lists the town as &ldquo;Topsail Island&rdquo;). North Topsail Beach: the town&rsquo;s placement summary from 2013 on, plus three federal placements from PSDS. Surf City: WECT and town council reports. Wrightsville Beach: PSDS alone, cross-checked against other sources.</li>
+    </ol>
+    <p>In all 15 of the biggest flood events, the predicted tide alone stayed below the 1.70 ft flood threshold, and weather plus higher-than-average sea level added at least 1.3 ft. Across 2005 to 2025, NOAA never predicted a tide that reached the threshold on its own.</p>
+    <figure><img loading="lazy" src="images/surfcity-pbi-03-floodevents.png" alt="Power BI stacked column chart of the 15 biggest flood events near Surf City from 2005 to 2025, each split into predicted tide and surge, with the 1.70 ft minor flood threshold marked"><figcaption>Page 3: the 15 biggest flood events, 2005 to 2025. Each column is split into the predicted tide (dark blue) and surge (light blue), the water added above the predicted tide by weather and higher-than-average sea level, against the 1.70 ft minor flood threshold.</figcaption></figure>
+    <p><em>Water levels are from NOAA station 8658163 (Wrightsville Beach), the nearest long-record ocean gauge, about 20 miles southwest of Surf City, and are used as a proxy. The patterns (how often, which storms, the trend) should hold, but local peaks, especially on the sound side, can differ. Counts are days the gauge reached the National Weather Service minor flood level, not days Surf City flooded.</em></p>
+    <div class="links">
+      <span>Data: <a href="https://tidesandcurrents.noaa.gov/stationhome.html?id=8658163" target="_blank" rel="noopener">NOAA Tides &amp; Currents, station 8658163</a></span>
+      <a href="https://doi.org/10.5066/P9HYNUNV" target="_blank" rel="noopener">USGS National Shoreline Change, North Carolina</a>
+      <a href="https://www.nconemap.gov/" target="_blank" rel="noopener">NC OneMap</a>
+    </div>
+  </div>
+</dialog>
+
+<!-- Example 4 -->
 <dialog id="d3" aria-labelledby="d3t">
-  <div class="head"><h2 id="d3t">Example 3: Projecting land-use and land cover change for a fast-growing urban watershed</h2><button class="close" type="button" data-close>Close</button></div>
+  <div class="head"><h2 id="d3t">Example 4: Projecting land-use and land cover change for a fast-growing urban watershed</h2><button class="close" type="button" data-close>Close</button></div>
   <div class="content">
     <p><strong>Tools:</strong> Dyna-CLUE (land-use change model), R (logistic regressions, ROC curves, decision trees), ArcGIS</p>
     <h4>Problem</h4>
@@ -517,9 +587,9 @@ dialog.lightbox img { margin: 0 auto; max-height: 72vh; width: auto; object-fit:
   </div>
 </dialog>
 
-<!-- Example 4 -->
+<!-- Example 5 -->
 <dialog id="d4" aria-labelledby="d4t">
-  <div class="head"><h2 id="d4t">Example 4: Historical aerial imagery of Baltimore: georectification and land-use/land cover classification</h2><button class="close" type="button" data-close>Close</button></div>
+  <div class="head"><h2 id="d4t">Example 5: Historical aerial imagery of Baltimore: georectification and land-use/land cover classification</h2><button class="close" type="button" data-close>Close</button></div>
   <div class="content">
     <h4>Problem</h4>
     <p>Automated classifications of historical aerial images using a GIS are notoriously difficult due to photographic distortions, wear, angle inconsistencies and spectral similarities of different classes in grayscale photographs. Aerial photographs of Baltimore from 1927 and 1953 needed to be georectified and classified before they could be used in urban landscape studies.</p>
