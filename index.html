@@ -207,10 +207,12 @@ footer a { color: #fff; }
 /* dialogs */
 dialog { border: 0; padding: 0; background: var(--card); color: var(--ink); width: min(880px, 100% - 24px); max-height: 92vh; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
 dialog::backdrop { background: rgba(8,18,28,.72); }
+html { scrollbar-gutter: stable; }
+html:has(dialog[open]) { overflow: hidden; }
 dialog .head { position: sticky; top: 0; background: var(--deep); color: #fff; padding: 14px 20px; display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; }
 dialog .head h2 { font-size: 22px; }
 dialog .close { flex: none; background: #fff; color: var(--deep); border: 0; border-radius: 6px; font: 700 15px var(--body); padding: 6px 12px; cursor: pointer; }
-dialog .content { padding: 8px 24px 28px; overflow-y: auto; max-height: calc(92vh - 70px); }
+dialog .content { padding: 8px 24px 28px; overflow-y: auto; max-height: calc(92vh - 70px); overscroll-behavior: contain; }
 dialog .content h4 { margin: 20px 0 4px; font: 700 14px var(--body); text-transform: uppercase; letter-spacing: .08em; color: var(--warm); }
 dialog .content p { margin: 6px 0; }
 dialog .content ul { padding-left: 22px; }
