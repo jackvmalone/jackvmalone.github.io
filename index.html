@@ -318,8 +318,9 @@ dialog.lightbox img { margin: 0 auto; max-height: 72vh; width: auto; object-fit:
         <div class="body">
           <div class="ex">Example 3</div>
           <h3>Water levels and shoreline change at Surf City, NC</h3>
+          <span class="mnote">&#9654; Also told as an interactive StoryMap</span>
           <p>Aligned and harmonized disparate NOAA and USGS datasets, then built three Power BI pages showing how often high water occurs at the nearest tide station, how fast the shoreline is changing, and what combines to produce the biggest flood events.</p>
-          <ul class="tags"><li>ArcGIS Pro</li><li>Power BI (DAX)</li><li>Power Query</li></ul>
+          <ul class="tags"><li>ArcGIS Pro</li><li>Power BI (DAX)</li><li>Power Query</li><li>ArcGIS StoryMaps</li></ul>
           <span class="more">Read the write-up</span>
         </div>
       </button>
@@ -363,6 +364,17 @@ dialog.lightbox img { margin: 0 auto; max-height: 72vh; width: auto; object-fit:
         <a class="btn primary" href="https://cuere-data.github.io/precip/" target="_blank" rel="noopener">Open in a new tab</a>
         <button class="btn" type="button" data-dialog="d2">Read the Example 2 write-up</button>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="storymap">
+  <div class="wrap">
+    <h2>Explore the Surf City StoryMap</h2>
+    <p class="lede">Example 3 told as a narrative for the public: shoreline change, high-water days and the federal beach project, from public data.</p>
+    <div style="display:flex;gap:12px 20px;flex-wrap:wrap;align-items:center;margin-top:20px">
+      <a class="btn primary" href="https://arcg.is/0vHqP81" target="_blank" rel="noopener">Open the StoryMap</a>
+      <button class="btn" type="button" data-dialog="d5">Read the Example 3 write-up</button>
     </div>
   </div>
 </section>
@@ -530,7 +542,9 @@ dialog.lightbox img { margin: 0 auto; max-height: 72vh; width: auto; object-fit:
 <dialog id="d5" aria-labelledby="d5t">
   <div class="head"><h2 id="d5t">Example 3: Water levels and shoreline change at Surf City, NC, from public data to a Power BI report</h2><button class="close" type="button" data-close>Close</button></div>
   <div class="content">
-    <p><strong>Tools:</strong> ArcGIS Pro, Power BI (Power Query, DAX), Excel</p>
+    <p><strong>Tools:</strong> ArcGIS Pro, ArcGIS StoryMaps, Power BI (Power Query, DAX), Excel</p>
+    <p>The same data told two ways: a StoryMap, a narrative for the public, and a Power BI report, an analytical report.</p>
+    <p><a class="btn primary" href="https://arcg.is/0vHqP81" target="_blank" rel="noopener">Open the StoryMap: Surf City&rsquo;s Changing Shoreline</a></p>
     <h4>Problem</h4>
     <p>Public data on water levels and shoreline change exist for Surf City, a beach town on Topsail Island, North Carolina, but they come from different agencies, in different units (meters and feet), reference levels, and time periods, and the nearest long-record tide station is about 20 miles away. I wanted to put them on a consistent footing and build a report that answers three plain questions: how often does high water occur, how fast is the shoreline changing, and what combines to produce the biggest flood events?</p>
     <h4>What I did</h4>
@@ -538,7 +552,7 @@ dialog.lightbox img { margin: 0 auto; max-height: 72vh; width: auto; object-fit:
     <figure class="tall"><img loading="lazy" src="images/surfcity-locator.jpg" alt="Map of Topsail Island, North Carolina, with Surf City highlighted, the neighboring towns of North Topsail Beach, Topsail Beach and Wrightsville Beach, and the NOAA tide station at Wrightsville Beach about 20 miles to the southwest"><figcaption>Surf City on Topsail Island, North Carolina, with the three towns used for comparison (North Topsail Beach, Topsail Beach, and Wrightsville Beach) and NOAA tide station 8658163 at Wrightsville Beach, about 20 miles to the southwest. Water levels from this station stand in for Surf City.</figcaption></figure>
     <h4>Result</h4>
     <p>At the station, monthly mean water level trended upward from 2005 to 2025, and the count of high water days rose from 37 in 2005 to 2009 to 112 in 2021 to 2025 (280 days in all). The highest water level, 4.05 ft above MHHW, came with Hurricane Florence in September 2018.</p>
-    <figure><img loading="lazy" src="images/surfcity-pbi-01-waterlevels.png" alt="Power BI report page showing monthly mean water level from 2005 to 2025 with a linear trend line, and a bar chart of high water days by year"><figcaption>Page 1: water levels at the Wrightsville Beach station, 2005 to 2025. The left chart shows monthly mean water level with a linear trend line. The right chart counts the days each year at or above the minor flood threshold. Counts for 2018 and 2019 are incomplete because NOAA has no data from mid-November 2018 to mid-February 2019. The year slider filters the page.</figcaption></figure>
+    <figure><img loading="lazy" src="images/surfcity-pbi-01-waterlevels.png" alt="Power BI report page showing monthly mean water level from 2005 to 2025 with a linear trend line, and a bar chart of high water days by year"><figcaption>Page 1: water levels at the Wrightsville Beach station, 2005 to 2025. Left: the average water level for each month. Zero on the scale is the average daily high tide (MHHW), so the monthly averages sit below zero, and the dashed line is the linear trend. Middle: the number of days each year the water reached the minor flood level, 1.70 ft above MHHW. Counts for 2018 and 2019 are incomplete because NOAA has no data from mid-November 2018 to mid-February 2019. Right: the highest water level in these years, 4.05 ft above MHHW, and the total number of high water days, 280. The year slider filters the page.</figcaption></figure>
     <p>Along Surf City&rsquo;s beach, 68% of the 194 long-term transects (1856 to 2017) show erosion, averaging &minus;0.12 ft per year, but for 95 of them the rate is smaller than its uncertainty, so much of the shoreline has been close to stable over the full record. Short-term rates (about 1997 to 2017) are more negative: 80% of transects eroding, averaging &minus;0.80 ft per year.</p>
     <figure><img loading="lazy" src="images/surfcity-pbi-02-shorelinechange.png" alt="Power BI report page with a north-to-south scatter plot of shoreline change rates at each transect along Surf City, long-term and short-term, plus cards for average rates and the share of transects eroding"><figcaption>Page 2: shoreline change along Surf City&rsquo;s beach from north to south. Each dot is one USGS measurement transect; values left of zero are eroding and values right of zero are gaining sand. Long-term rates cover 1856 to 2017 and short-term rates cover about 1997 to 2017.</figcaption></figure>
     <p>To put these rates in context, I compared Surf City with the other three towns on the map. The table gives each town&rsquo;s shoreline change rates in feet per year (negative is eroding, positive is gaining sand; the rates include the effect of any sand placed on the beach) and its beach nourishment record.</p>
@@ -560,8 +574,9 @@ dialog.lightbox img { margin: 0 auto; max-height: 72vh; width: auto; object-fit:
       <li>For North Topsail Beach&rsquo;s short-term rate, the mean and median point in opposite directions. Most transects gained sand, but a few that eroded heavily pull the mean down.</li>
       <li>Nourishment sources are mixed. The national beach nourishment database (PSDS, Western Carolina University) undercounts these towns, so each town&rsquo;s totals combine it with town records. Topsail Beach: the town&rsquo;s 2025 management plan from 2010 on (PSDS lists the town as &ldquo;Topsail Island&rdquo;). North Topsail Beach: the town&rsquo;s placement summary from 2013 on, plus three federal placements from PSDS. Surf City: WECT and town council reports. Wrightsville Beach: PSDS alone, cross-checked against other sources.</li>
     </ol>
-    <p>In all 15 of the biggest flood events, the predicted tide alone stayed below the 1.70 ft flood threshold, and weather plus higher-than-average sea level added at least 1.3 ft. Across 2005 to 2025, NOAA never predicted a tide that reached the threshold on its own.</p>
-    <figure><img loading="lazy" src="images/surfcity-pbi-03-floodevents.png" alt="Power BI stacked column chart of the 15 biggest flood events near Surf City from 2005 to 2025, each split into predicted tide and surge, with the 1.70 ft minor flood threshold marked"><figcaption>Page 3: the 15 biggest flood events, 2005 to 2025. Each column is split into the predicted tide (dark blue) and surge (light blue), the water added above the predicted tide by weather and higher-than-average sea level, against the 1.70 ft minor flood threshold.</figcaption></figure>
+    <p>In all 15 of the biggest flood events, the predicted tide alone stayed below the 1.70 ft flood threshold, and the surge, the water above the predicted tide, added at least 1.3 ft. Across 2005 to 2025, NOAA never predicted a tide that reached the threshold on its own.</p>
+    <figure><img loading="lazy" src="images/surfcity-pbi-03-floodevents.png" alt="Power BI stacked column chart of the 15 biggest flood events near Surf City from 2005 to 2025, each split into predicted tide and surge, with the 1.70 ft minor flood threshold marked"><figcaption>Page 3: the 15 biggest flood events, 2005 to 2025. Each column is split into the predicted tide (dark blue) and surge (light blue), the water above the predicted tide, against the 1.70 ft minor flood threshold.</figcaption></figure>
+    <p><a href="https://jackvmalone.com/files/SurfCity_Shoreline_WaterLevels.pbix">Download the Power BI file</a> to explore it interactively (opens in Power BI Desktop).</p>
     <p><em>Water levels are from NOAA station 8658163 (Wrightsville Beach), the nearest long-record ocean gauge, about 20 miles southwest of Surf City, and are used as a proxy. The patterns (how often, which storms, the trend) should hold, but local peaks, especially on the sound side, can differ. Counts are days the gauge reached the National Weather Service minor flood level, not days Surf City flooded.</em></p>
     <div class="links">
       <span>Data: <a href="https://tidesandcurrents.noaa.gov/stationhome.html?id=8658163" target="_blank" rel="noopener">NOAA Tides &amp; Currents, station 8658163</a></span>
