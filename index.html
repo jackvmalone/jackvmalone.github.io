@@ -125,6 +125,11 @@ ul.tags { padding: 0; margin: 0; }
 
 <style>
 /* live tool */
+.smfeat { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px 36px; align-items: center; margin-top: 24px; }
+.smfeat .thumb { width: 100%; }
+.smfeat .thumb img { aspect-ratio: 1500 / 965; object-fit: cover; }
+.smfeat .acts { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+@media (max-width: 760px) { .smfeat { grid-template-columns: 1fr; } }
 .live { margin-top: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .live .bar { display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: var(--deep); color: #fff; flex-wrap: wrap; }
 .live .dots { display: flex; gap: 6px; }
@@ -352,6 +357,20 @@ dialog.lightbox img { margin: 0 auto; max-height: 72vh; width: auto; object-fit:
   </div>
 </section>
 
+<section class="block" id="storymap">
+  <div class="wrap">
+    <h2>Explore the Surf City StoryMap</h2>
+    <p class="lede">Example 3 told as a narrative for the public: shoreline change, high-water days and the federal beach project, from public data.</p>
+    <div class="smfeat">
+      <button class="thumb" type="button" data-lightbox="surfcityshorelines" aria-label="Enlarge the historical shorelines map"><img loading="lazy" src="images/surfcityshorelines-preview.jpg" alt="Map of Surf City, NC, with the town center and roundabout, historical shorelines from 1856 to 2010 in a purple-to-green color ramp, the 2017 shoreline in orange, and a legend"><span>Historical shorelines at Surf City, 1856 to 2017. Click to enlarge.</span></button>
+      <div class="acts">
+        <a class="btn primary" href="https://arcg.is/0vHqP81" target="_blank" rel="noopener">Open the StoryMap</a>
+        <button class="btn" type="button" data-dialog="d5">Read the Example 3 write-up</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="block" id="live">
   <div class="wrap">
     <h2>Try the rain gage viewer</h2>
@@ -364,17 +383,6 @@ dialog.lightbox img { margin: 0 auto; max-height: 72vh; width: auto; object-fit:
         <a class="btn primary" href="https://cuere-data.github.io/precip/" target="_blank" rel="noopener">Open in a new tab</a>
         <button class="btn" type="button" data-dialog="d2">Read the Example 2 write-up</button>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="storymap">
-  <div class="wrap">
-    <h2>Explore the Surf City StoryMap</h2>
-    <p class="lede">Example 3 told as a narrative for the public: shoreline change, high-water days and the federal beach project, from public data.</p>
-    <div style="display:flex;gap:12px 20px;flex-wrap:wrap;align-items:center;margin-top:20px">
-      <a class="btn primary" href="https://arcg.is/0vHqP81" target="_blank" rel="noopener">Open the StoryMap</a>
-      <button class="btn" type="button" data-dialog="d5">Read the Example 3 write-up</button>
     </div>
   </div>
 </section>
@@ -648,7 +656,8 @@ var CAP = {
   "residential_2011-2016": ["Projected residential expansion, Tampa Bay subbasin, 2011 to 2016", "Projected expansion of residential land in a subbasin of the Tampa Bay Watershed, 2011 to 2016. I ran the land-use and land cover change model for all nine land cover classes. I show residential land here as one example to illustrate the larger analysis. Gray is residential land observed in 2011, and red is residential land the model projected to be added by 2016. For full results for all nine classes, please see “Projecting Land-Use and Land Cover Change in a Subtropical Urban Watershed,” Malone et al. 2018, in Urban Science."],
   spreadsheet: ["Cover by land cover class, 2016 and 2022", "Impervious cover, canopy cover, and percent area by land cover class for the Franklintown watershed and its five nested sub-watersheds (DR1 to DR5), 2016 and 2022."],
   "dr-bmps": ["Stormwater BMPs in the Dead Run watershed", "Stormwater best management practices (BMPs) and their drainage areas in the Dead Run watershed and its nested sub-watersheds, from Baltimore County's stormwater permit (NPDES) data, shown with the stream gages. Yellow triangles are infiltration BMPs and orange triangles are other BMPs."],
-  "dem-hillshade": ["DR5 elevation and hillshade", "Elevation (left) and hillshade (right) of DR5, a 1.64-km2 sub-watershed of Dead Run at Franklintown, from the 2015 Baltimore County DEM (State of Maryland Geographic Information Office). Blue lines are streams."]
+  "dem-hillshade": ["DR5 elevation and hillshade", "Elevation (left) and hillshade (right) of DR5, a 1.64-km2 sub-watershed of Dead Run at Franklintown, from the 2015 Baltimore County DEM (State of Maryland Geographic Information Office). Blue lines are streams."],
+  surfcityshorelines: ["Historical shorelines at Surf City, 1856 to 2017", "Shorelines along Surf City’s oceanfront mapped from 1856 to 2010 (colors in the legend) and in 2017 (orange). Shoreline data: USGS National Shoreline Change, North Carolina."]
 };
 var lb = document.getElementById('lb');
 function openDialog(d) { if (d.showModal) { d.showModal(); } else { d.setAttribute('open', ''); } }
